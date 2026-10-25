@@ -11,6 +11,7 @@ Open-source infrastructure for building with AI: small, focused tools for coding
 | [Twinline](https://github.com/jacksonlin-infra/twinline) | Bilingual mode for Claude Code: write in your language, let Claude work in English, read both side by side. |
 | [TunBridge](https://github.com/jacksonlin-infra/tunbridge) | System-wide TUN for the HTTP(S)/SOCKS5 proxy you already have: Git, SSH, package managers, AI CLIs and containers all use it, with no per-app settings. Windows, Linux and macOS. |
 | [omarchy-doubao](https://github.com/jacksonlin-infra/omarchy-doubao) | Voice input on Omarchy powered by Doubao (Volcengine) speech recognition: hold F9, speak, release, and punctuated text lands at the cursor. |
+| [REA-Prompts](https://github.com/jacksonlin-infra/REA-Prompts) | 114 Chinese and English REA prompts for coding agents: trace features, inspect data formats, compare releases and write evidence-backed specifications, including 32 industry scenarios. |
 
 ### Twinline
 
@@ -35,6 +36,14 @@ TunBridge 在你已有的 HTTP(S)/SOCKS5 代理前加一层系统级 TUN，让 G
 Omarchy (Arch + Hyprland) · Volcengine account — [Install](https://github.com/jacksonlin-infra/omarchy-doubao#手动安装) · [Agent guide](https://github.com/jacksonlin-infra/omarchy-doubao/blob/main/AGENTS.md)
 
 omarchy-doubao 让 Omarchy 用上豆包语音识别（豆包输入法没有 Linux 版）。它通过一个本地小服务，把火山引擎的豆包流式语音识别接到 Omarchy 自带的听写工具 Voxtype 上，本机不跑任何模型。在任意窗口（浏览器、终端、Claude Code / Codex 输入框）按住 F9 说话，松开后带标点、数字规整、去掉口水词的文字直接打到光标处。一条脚本完成安装和自检；仓库附带 AGENTS.md，把链接发给编码 Agent 就能让它代为部署。同时支持新版控制台 API Key 和旧版 App ID + Access Token。MIT 开源。
+
+### REA-Prompts
+
+[REA-Prompts](https://github.com/jacksonlin-infra/REA-Prompts) is a collection of 114 Chinese and English prompts for using [REA](https://github.com/morluto/rea) with Codex, Claude Code, Cursor and other coding agents. It covers native and desktop applications, Electron and websites, mobile apps, firmware, saved network captures, feature reconstruction and version comparison, with 32 industry scenarios. Each prompt defines a concrete question, analysis scope and deliverable, asks for verifiable evidence, and keeps unsupported conclusions explicit. Choose a scenario, fill in the target and available samples, and hand it to an agent that can access the materials and tools.
+
+[简体中文 / Start here](https://github.com/jacksonlin-infra/REA-Prompts#readme) · [English](https://github.com/jacksonlin-infra/REA-Prompts/blob/main/README.en.md) · [行业场景 / Industry scenarios](https://github.com/jacksonlin-infra/REA-Prompts/blob/main/prompts/07-industry-scenarios.md)
+
+REA-Prompts 整理了 114 条中英文 REA 提示词，适用于 Codex、Claude Code、Cursor 等编程智能体，涵盖原生与桌面应用、Electron、网站、移动端、固件、历史抓包、功能复现和版本比较，其中包含 32 个行业场景。每条提示词明确具体问题、分析范围和交付成果，要求引用可核验证据并保留未知。选择场景、填好目标与已有样本，即可交给能够访问材料和工具的智能体展开调查。
 
 More tools are on the way.
 
