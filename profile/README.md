@@ -10,7 +10,9 @@ Open-source infrastructure for building with AI: small, focused tools for coding
 |---|---|
 | [Twinline](https://github.com/jacksonlin-infra/twinline) | Bilingual mode for Claude Code: write in your language, let Claude work in English, read both side by side. |
 | [TunBridge](https://github.com/jacksonlin-infra/tunbridge) | System-wide TUN for the HTTP(S)/SOCKS5 proxy you already have: Git, SSH, package managers, AI CLIs and containers all use it, with no per-app settings. Windows, Linux and macOS. |
+| [DeskSkim](https://github.com/jacksonlin-infra/deskskim) | One keyboard, mouse, clipboard and microphone for all the computers on your desk: move the pointer across a screen edge to control the next one. Windows, macOS, Ubuntu and Omarchy. |
 | [omarchy-doubao](https://github.com/jacksonlin-infra/omarchy-doubao) | Voice input on Omarchy powered by Doubao (Volcengine) speech recognition: hold F9, speak, release, and punctuated text lands at the cursor. |
+| [Remote VoiceIME](https://github.com/jacksonlin-infra/remote-voiceime) | Dictate on your own computer with the Doubao IME and have the text pasted into the input box of a remote desktop. macOS and Windows. |
 | [REA-Prompts](https://github.com/jacksonlin-infra/REA-Prompts) | 114 Chinese and English REA prompts for coding agents: trace features, inspect data formats, compare releases and write evidence-backed specifications, including 32 industry scenarios. |
 
 ### Twinline
@@ -29,6 +31,14 @@ Windows 11 · Ubuntu 24.04/26.04 · Omarchy · macOS 12+ — [Download](https://
 
 TunBridge 在你已有的 HTTP(S)/SOCKS5 代理前加一层系统级 TUN，让 Git、SSH、包管理器、AI CLI、容器和各类原生应用都走这个代理，无需逐个设置。代理、引擎或界面出故障时，流量保持阻断，不会悄悄直连；特权部分是一个很小的系统服务，桌面端只能通过固定的几种强类型命令与它通信。无遥测，GPL-3.0-or-later 开源。支持 Windows 11、Ubuntu、Omarchy 和 macOS 12+。
 
+### DeskSkim
+
+[DeskSkim](https://github.com/jacksonlin-infra/deskskim) is a software KVM for people who use several computers side by side. Move the pointer across a screen edge and your keyboard and mouse control the next computer. You can copy text and images between them, capture a region on whichever one you are controlling, send files up to 1 GB, and use the microphone of a Windows controller on the others. Computers connect directly over your local network with TLS and a pairing code, with no account or cloud service, and each one decides what the others may do. Based on [Deskflow](https://github.com/deskflow/deskflow). GPL-2.0-only.
+
+Windows 11 · macOS (Apple silicon and Intel) · Ubuntu 24.04 · Omarchy — [Download](https://github.com/jacksonlin-infra/deskskim/releases/latest) · [Quick start](https://github.com/jacksonlin-infra/deskskim#quick-start) · [简体中文](https://github.com/jacksonlin-infra/deskskim/blob/main/README.zh-CN.md)
+
+DeskSkim 是一款软件 KVM，适合同时使用多台电脑的人。鼠标移过屏幕边缘，键盘和鼠标就转去控制另一台电脑。可以在电脑之间复制文字和图片，截取当前所控电脑的画面，发送最大 1 GB 的文件，还能在其他电脑上使用 Windows 主控的麦克风。各台电脑通过局域网直接连接，使用 TLS 加密并核对配对码，不需要账号，也不经过云服务；每台电脑自己决定允许对方做什么。基于 Deskflow 开发，GPL-2.0-only 开源。支持 Windows 11、macOS、Ubuntu 24.04 和 Omarchy。
+
 ### omarchy-doubao
 
 [omarchy-doubao](https://github.com/jacksonlin-infra/omarchy-doubao) brings Doubao speech recognition to Omarchy, where the Doubao IME has no Linux build. It plugs Volcengine's Doubao streaming ASR into Voxtype, Omarchy's built-in dictation tool, through a small local bridge, so nothing runs on your GPU or CPU. Hold F9 in any window (browser, terminal, Claude Code or Codex prompt), speak, and release: text with punctuation, normalized numbers and filler words removed is typed at the cursor. One script installs and verifies everything, and the repository includes an AGENTS.md so you can hand the link to a coding agent and let it set things up. Supports both new-console API keys and legacy App ID + Access Token. MIT.
@@ -36,6 +46,14 @@ TunBridge 在你已有的 HTTP(S)/SOCKS5 代理前加一层系统级 TUN，让 G
 Omarchy (Arch + Hyprland) · Volcengine account — [Install](https://github.com/jacksonlin-infra/omarchy-doubao#手动安装) · [Agent guide](https://github.com/jacksonlin-infra/omarchy-doubao/blob/main/AGENTS.md)
 
 omarchy-doubao 让 Omarchy 用上豆包语音识别（豆包输入法没有 Linux 版）。它通过一个本地小服务，把火山引擎的豆包流式语音识别接到 Omarchy 自带的听写工具 Voxtype 上，本机不跑任何模型。在任意窗口（浏览器、终端、Claude Code / Codex 输入框）按住 F9 说话，松开后带标点、数字规整、去掉口水词的文字直接打到光标处。一条脚本完成安装和自检；仓库附带 AGENTS.md，把链接发给编码 Agent 就能让它代为部署。同时支持新版控制台 API Key 和旧版 App ID + Access Token。MIT 开源。
+
+### Remote VoiceIME
+
+[Remote VoiceIME](https://github.com/jacksonlin-infra/remote-voiceime) lets you dictate into a remote desktop with the Doubao IME on your own computer. Put the cursor in an input box on the remote computer, press right Ctrl and speak. When you finish, the whole text is pasted into that box through the remote desktop app's clipboard sync. Nothing needs to be installed on the remote computer. The tool itself does not record audio, go online or save your text to disk; Doubao does the speech recognition. It works with UU Remote on both systems, plus Windows App on macOS and Remote Desktop Connection (mstsc) on Windows. MIT.
+
+macOS 13+ (Apple silicon) · Windows 10/11 x64 · alpha — [Download](https://github.com/jacksonlin-infra/remote-voiceime#下载) · [Documentation (Chinese)](https://github.com/jacksonlin-infra/remote-voiceime#readme)
+
+Remote VoiceIME 让你在远程桌面里也能用本机的豆包语音输入。在远端输入框放好光标，按右 Ctrl 说话，结束后文字通过远控软件的剪贴板同步整段粘贴过去，远端无需安装任何东西。工具本身不录音、不联网，也不把听写内容写入磁盘，语音识别由豆包输入法完成。两个系统都支持 UU 远程，macOS 还支持微软 Windows App，Windows 还支持远程桌面连接（mstsc）。目前为 alpha 版，MIT 开源。支持 macOS 13+（Apple 芯片）和 Windows 10/11 x64。
 
 ### REA-Prompts
 
